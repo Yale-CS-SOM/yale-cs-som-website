@@ -1,0 +1,31 @@
+---
+import type { Source } from "../data/programs";
+import { site } from "../data/site";
+
+interface Props {
+  sources: Source[];
+  num?: string;
+}
+const { sources, num } = Astro.props;
+---
+
+<section class="section">
+  <div class="label">
+    {num && <span class="num">{num}</span>}
+    <h2>Sources</h2>
+  </div>
+  <div class="body sources">
+    <p>Checked {site.lastChecked}.</p>
+    <ol>
+      {
+        sources.map((s) => (
+          <li>
+            <a href={s.url} rel="noopener">
+              {s.label}
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

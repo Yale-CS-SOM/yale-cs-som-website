@@ -1,0 +1,59 @@
+---
+import "../styles/fonts.css";
+import "../styles/global.css";
+import { site, nav } from "../data/site";
+import { url } from "../lib/url";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = site.description } = Astro.props;
+const fullTitle = title ? `${title} | ${site.title}` : site.title;
+const path = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{fullTitle}</title>
+    <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="wrap">
+        <a class="wordmark" href={url("/")}>Yale SOM &amp; Computer Science</a>
+        <nav class="nav" aria-label="Main">
+          {
+            nav.map((item) => (
+              <a href={url(item.href)} aria-current={path.startsWith(url(item.href)) ? "page" : undefined}>
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <span>Details last checked {site.lastChecked}. Programs change; confirm on the official pages cited on each page.</span>
+        {
+          site.contactEmail ? (
+            <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+          ) : (
+            <span class="todo-inline">TODO: site contact</span>
+          )
+        }
+      </div>
+    </footer>
+  </body>
+</html>

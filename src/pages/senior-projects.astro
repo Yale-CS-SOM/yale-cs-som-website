@@ -1,0 +1,77 @@
+---
+import Base from "../layouts/Base.astro";
+import Todo from "../components/Todo.astro";
+import Sources from "../components/Sources.astro";
+import { getProgram } from "../data/programs";
+import { url } from "../lib/url";
+
+const program = getProgram("senior-projects");
+---
+
+<Base title={program.name} description={program.tagline}>
+  <section class="opening">
+    <div class="kicker">{program.kind} · <span class="draft-flag">in preparation</span></div>
+    <h1>{program.name}</h1>
+    <p class="deck">{program.tagline}</p>
+    <Todo>A short paragraph on why the initiative exists and what students get out of it.</Todo>
+  </section>
+
+  <section class="section">
+    <div class="label"><span class="num">1</span><h2>How it works</h2></div>
+    <div class="body">
+      <p>
+        Every CS senior project has an official advisor from the Yale Computer Science faculty, who evaluates the work
+        and assigns the grade. In this initiative, a Yale alum from industry also mentors the project: they help shape
+        the problem, share how it would be tackled in practice, and meet with the student or team during the term.
+      </p>
+      <Todo>
+        Confirm the format: individual or team projects, which course they count as (e.g. CPSC 4900), one semester or a
+        full year, and how often mentors meet with students.
+      </Todo>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="label"><span class="num">2</span><h2>Timeline</h2></div>
+    <div class="body">
+      <Todo>
+        Key dates: when alumni propose projects, when students apply, when matching happens, the project kickoff and
+        the final presentations.
+      </Todo>
+    </div>
+  </section>
+
+  <section class="section" id="students">
+    <div class="label"><span class="num">3</span><h2>For students</h2></div>
+    <div class="body">
+      <Todo>Who can take part, how to apply, how students are matched with projects and mentors, and what is expected of them.</Todo>
+    </div>
+  </section>
+
+  <section class="section" id="mentors">
+    <div class="label"><span class="num">4</span><h2>For alumni mentors</h2></div>
+    <div class="body">
+      <Todo>
+        What a mentor commits to (hours per week, length), how to propose a project, rules on confidentiality and
+        intellectual property, and a contact or form for alumni who want to take part.
+      </Todo>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="label"><span class="num">5</span><h2>Past projects</h2></div>
+    <div class="body">
+      <Todo>Once projects run, list them here with the student team, mentor and a one-line summary.</Todo>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="label"><span class="num">6</span><h2>Contact</h2></div>
+    <div class="body">
+      <Todo>Who to contact about the initiative.</Todo>
+      <a class="more" href={url("/compare/")}>Compare with the degree programs</a>
+    </div>
+  </section>
+
+  <Sources num="7" sources={program.sources} />
+</Base>

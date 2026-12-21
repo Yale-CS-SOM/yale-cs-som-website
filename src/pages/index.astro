@@ -1,0 +1,82 @@
+---
+import Base from "../layouts/Base.astro";
+import Todo from "../components/Todo.astro";
+import { getProgram } from "../data/programs";
+import { courses } from "../data/courses";
+import { url } from "../lib/url";
+
+const mbams = getProgram("mba-ms");
+const mms = getProgram("technology-management");
+const sp = getProgram("senior-projects");
+
+const entries = [
+  {
+    href: "/courses/",
+    title: "Courses",
+    desc: "Software, data, product and entrepreneurship courses at Yale SOM that technical students take.",
+    fact: `${courses.length} courses`,
+  },
+  { href: "/programs/mba-ms/", title: mbams.name, desc: mbams.tagline, fact: "Joint degree · 2 years" },
+  { href: "/programs/technology-management/", title: mms.name, desc: mms.tagline, fact: "Master's · 1 year" },
+  { href: "/senior-projects/", title: sp.name, desc: sp.tagline, fact: "Undergraduate · in preparation" },
+  {
+    href: "/compare/",
+    title: "Compare programs",
+    desc: "Length, eligibility, cost and how to apply for each program.",
+    fact: "All programs",
+  },
+];
+---
+
+<Base>
+  <section class="opening">
+    <h1>Yale SOM and Computer Science</h1>
+    <p class="deck">
+      Courses, degree programs and senior projects shared by the School of Management and the Department of Computer
+      Science.
+    </p>
+    <Todo>One or two sentences on who runs this site and why the SOM–CS collaboration exists.</Todo>
+  </section>
+
+  <ol class="index">
+    {
+      entries.map((e, i) => (
+        <li>
+          <a href={url(e.href)}>
+            <span class="n">{String(i + 1).padStart(2, "0")}</span>
+            <span class="t">{e.title}</span>
+            <span class="d">{e.desc}</span>
+            <span class="f">{e.fact}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+
+  <section class="section">
+    <div class="label">
+      <h2>Where to start</h2>
+    </div>
+    <div class="body wide columns">
+      <div>
+        <h3>Yale College CS students</h3>
+        <p>
+          Take SOM <a href={url("/courses/")}>courses</a> now, do an
+          <a href={url("/senior-projects/")}>alumni-mentored senior project</a>, and consider the one-year
+          <a href={url("/programs/technology-management/")}>Master's in Technology Management</a> after you graduate.
+        </p>
+      </div>
+      <div>
+        <h3>Applying to business school with a CS background</h3>
+        <p>
+          The <a href={url("/programs/mba-ms/")}>MBA/MS in Computer Science</a> earns both degrees in the two years of the
+          MBA.
+        </p>
+      </div>
+      <div>
+        <h3>Yale alumni working in technology</h3>
+        <p>Mentor CS seniors on a real project. <a href={url("/senior-projects/#mentors")}>How mentoring works</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>

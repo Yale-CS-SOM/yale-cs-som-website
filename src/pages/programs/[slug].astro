@@ -1,0 +1,104 @@
+---
+// Pages for the degree programs (MBA/MS and Master's in Technology Management).
+// The senior projects initiative has its own page because its content is different.
+import Base from "../../layouts/Base.astro";
+import Sources from "../../components/Sources.astro";
+import { programs, type Program } from "../../data/programs";
+import { url } from "../../lib/url";
+
+export function getStaticPaths() {
+  return programs
+    .filter((p) => p.slug !== "senior-projects")
+    .map((p) => ({ params: { slug: p.slug }, props: { program: p } }));
+}
+
+const { program } = Astro.props as { program: Program };
+const f = program.facts;
+const spec = [
+  ["Length", f.length],
+  ["Degree", f.award],
+  ["Deadlines", f.deadlines],
+  ["Tests", f.tests],
+  ["Cost", f.cost],
+  ["Contact", f.contact],
+] as const;
+let n = 1;
+---
+
+<Base title={program.name} description={program.tagline}>
+  <section class="opening">
+    <div class="kicker">{program.kind} · {program.runBy}</div>
+    <h1>{program.name}</h1>
+    <p class="deck">{program.tagline}</p>
+  </section>
+
+  <section class="section">
+    <div class="label">
+      <span class="num">{n++}</span>
+      <h2>At a glance</h2>
+    </div>
+    <div class="body wide">
+      <dl class="spec">
+        {
+          spec.map(([label, value]) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>{value ?? <span class="unknown">Not published on the program page</span>}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="label">
+      <span class="num">{n++}</span>
+      <h2>Who it's for</h2>
+    </div>
+    <div class="body">
+      <p>{f.whoFor}</p>
+      <p><strong>Eligibility.</strong> {f.eligibility}</p>
+      <p><strong>Computer Science students.</strong> {f.csFit}</p>
+    </div>
+  </section>
+
+  {
+    program.details.map((d) => (
+      <section class="section">
+        <div class="label">
+          <span class="num">{n++}</span>
+          <h2>{d.heading}</h2>
+        </div>
+        <div class="body">
+          <ul>
+            {d.items.map((i) => (
+              <li>{i}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))
+  }
+
+  {
+    program.caveats.length > 0 && (
+      <section class="section">
+        <div class="label">
+          <span class="num">{n++}</span>
+          <h2>Good to know</h2>
+        </div>
+        <div class="body">
+          <ul>
+            {program.caveats.map((c) => (
+              <li>{c}</li>
+            ))}
+          </ul>
+          <a class="more" href={url("/compare/")}>Compare with the other programs</a>
+        </div>
+      </section>
+    )
+  }
+
+  <Sources num={String(n++)} sources={program.sources} />
+</Base>

@@ -1,0 +1,95 @@
+---
+import Base from "../layouts/Base.astro";
+import Todo from "../components/Todo.astro";
+import Sources from "../components/Sources.astro";
+import { courses, areas, listings } from "../data/courses";
+
+const short: Record<string, string> = { mmsTm: "Tech Management electives", techClub: "SOM Tech Club" };
+---
+
+<Base title="Courses" description="SOM and Computer Science courses for students interested in both management and technology.">
+  <section class="opening">
+    <h1>Courses</h1>
+    <p class="deck">
+      Yale SOM courses on software, data, product and entrepreneurship that technical students take, and Computer
+      Science courses useful to management students.
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="label">
+      <span class="num">1</span>
+      <h2>At Yale SOM</h2>
+    </div>
+    <div class="body wide">
+      <p class="note">
+        Offerings, instructors and enrollment rules change each term. Check
+        <a href="https://courses.yale.edu/" rel="noopener">Yale Course Search</a> for when a course runs, its prerequisites
+        and whether students outside SOM can enroll.
+      </p>
+
+      <div class="filters" role="group" aria-label="Filter by area">
+        <button type="button" data-area="all" aria-pressed="true">All {courses.length}</button>
+        {
+          areas.map((a) => (
+            <button type="button" data-area={a} aria-pressed="false">
+              {a} {courses.filter((c) => c.area === a).length}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="table-scroll">
+        <table class="catalog">
+          <thead>
+            <tr>
+              <th>Course</th>
+              <th>Title</th>
+              <th>Area</th>
+              <th class="src">Recommended in</th>
+            </tr>
+          </thead>
+          <tbody id="course-rows">
+            {
+              courses.map((c) => (
+                <tr data-area={c.area}>
+                  <td class="code">{c.code}</td>
+                  <td class="ttl">{c.title}</td>
+                  <td class="area">{c.area}</td>
+                  <td class="src">{c.listedIn.map((k) => short[k]).join(", ")}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="label">
+      <span class="num">2</span>
+      <h2>In Computer Science</h2>
+    </div>
+    <div class="body">
+      <Todo>
+        The CPSC courses you recommend to SOM students (e.g. introductory programming, data science, AI), with codes and
+        titles from Yale Course Search. Add them to <code>src/data/courses.ts</code> with <code>school: "CS"</code>.
+      </Todo>
+    </div>
+  </section>
+
+  <Sources num="3" sources={Object.values(listings)} />
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".filters button");
+  const rows = document.querySelectorAll<HTMLElement>("#course-rows tr");
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => {
+      const area = b.dataset.area;
+      buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      rows.forEach((r) => (r.hidden = area !== "all" && r.dataset.area !== area));
+    }),
+  );
+</script>

@@ -1,0 +1,75 @@
+---
+import Base from "../layouts/Base.astro";
+import Todo from "../components/Todo.astro";
+import Sources from "../components/Sources.astro";
+import { people, peopleSources } from "../data/people";
+import { getProgram } from "../data/programs";
+import { url } from "../lib/url";
+
+const mms = getProgram("technology-management");
+const isTodo = (s: string) => s.includes("TODO");
+---
+
+<Base title="People and contact" description="Who to contact about the Yale SOM and Computer Science programs.">
+  <section class="opening">
+    <h1>People and contact</h1>
+    <p class="deck">Faculty and staff at Yale SOM and Computer Science involved in these programs.</p>
+  </section>
+
+  <section class="section">
+    <div class="label"><span class="num">1</span><h2>People</h2></div>
+    <div class="body wide">
+      <ul class="people">
+        {
+          people.map((p) => (
+            <li>
+              <div class="who">
+                <h3>{p.name}</h3>
+                <div class="school">{p.school}</div>
+              </div>
+              <div class="what">
+                <p class="title">{p.title}</p>
+                <ul>
+                  {p.roles.map((r) => (
+                    <li>{isTodo(r) ? <span class="todo-inline">{r}</span> : r}</li>
+                  ))}
+                </ul>
+                <a class="more" href={p.profile.url} rel="noopener">{p.profile.label}</a>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <Todo>Add others involved (CS faculty, SOM staff, alumni coordinators) in <code>src/data/people.ts</code>.</Todo>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="label"><span class="num">2</span><h2>Who to contact</h2></div>
+    <div class="body wide">
+      <dl class="spec contacts">
+        <div>
+          <dt>Tech Management</dt>
+          <dd><a href={`mailto:${mms.facts.contact}`}>{mms.facts.contact}</a>. <a href={url("/programs/technology-management/")}>Program page</a></dd>
+        </div>
+        <div>
+          <dt>MBA/MS</dt>
+          <dd>
+            Yale SOM admissions for the MBA and the Graduate School of Arts and Sciences for the MS.
+            <a href={url("/programs/mba-ms/")}>Program page</a>
+          </dd>
+        </div>
+        <div>
+          <dt>Senior projects</dt>
+          <dd><span class="todo-inline">TODO: who to contact</span></dd>
+        </div>
+        <div>
+          <dt>This site</dt>
+          <dd><span class="todo-inline">TODO: site contact</span></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <Sources num="3" sources={peopleSources} />
+</Base>

@@ -1,0 +1,103 @@
+---
+import Base from "../layouts/Base.astro";
+import { programs, type Program } from "../data/programs";
+import { url } from "../lib/url";
+
+type FactKey = keyof Program["facts"];
+
+const rows: { key: FactKey; label: string }[] = [
+  { key: "award", label: "What you get" },
+  { key: "length", label: "Length" },
+  { key: "whoFor", label: "Who it's for" },
+  { key: "eligibility", label: "Eligibility" },
+  { key: "csFit", label: "For CS students" },
+  { key: "structure", label: "Structure" },
+  { key: "howToApply", label: "How to apply" },
+  { key: "deadlines", label: "Deadlines" },
+  { key: "tests", label: "Tests" },
+  { key: "cost", label: "Cost" },
+  { key: "contact", label: "Contact" },
+];
+
+const pageFor = (p: Program) => url(p.slug === "senior-projects" ? "/senior-projects/" : `/programs/${p.slug}/`);
+const isTodo = (v: string | null) => v !== null && v.includes("TODO");
+const subtitle = (p: Program) => (p.isDraft ? `${p.kind}, in preparation` : p.kind);
+---
+
+<Base title="Compare programs" description="Length, eligibility, cost and application details for the Yale SOM and Computer Science programs.">
+  <section class="opening">
+    <h1>Compare programs</h1>
+    <p class="deck">Length, eligibility, cost and application details for each program.</p>
+  </section>
+
+  <div class="table-scroll compare-table" style="padding-top: 36px">
+    <table class="matrix">
+      <thead>
+        <tr>
+          <th></th>
+          {
+            programs.map((p) => (
+              <th scope="col">
+                <a href={pageFor(p)}>{p.name}</a>
+                <small>{subtitle(p)}</small>
+              </th>
+            ))
+          }
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((row) => (
+            <tr>
+              <th scope="row">{row.label}</th>
+              {programs.map((p) => {
+                const v = p.facts[row.key];
+                if (v === null) return <td class="unknown">Not published; ask the program office</td>;
+                if (isTodo(v))
+                  return (
+                    <td>
+                      <span class="todo-inline">{v}</span>
+                    </td>
+                  );
+                return <td>{v}</td>;
+              })}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- On phones the matrix becomes one block per program. -->
+  <div class="compare-stack" style="padding-top: 12px">
+    {
+      programs.map((p) => (
+        <section>
+          <h2>
+            <a href={pageFor(p)}>{p.name}</a>
+          </h2>
+          <div class="sub">{subtitle(p)}</div>
+          <dl class="spec">
+            {rows.map((row) => {
+              const v = p.facts[row.key];
+              return (
+                <div>
+                  <dt>{row.label}</dt>
+                  <dd>
+                    {v === null ? (
+                      <span class="unknown">Not published; ask the program office</span>
+                    ) : isTodo(v) ? (
+                      <span class="todo-inline">{v}</span>
+                    ) : (
+                      v
+                    )}
+                  </dd>
+                </div>
+              );
+            })}
+          </dl>
+        </section>
+      ))
+    }
+  </div>
+</Base>

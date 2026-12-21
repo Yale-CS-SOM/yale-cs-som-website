@@ -1,0 +1,10 @@
+/* Mallory web fonts (Yale's standard sans-serif).
+   Mallory is licensed: official Yale sites can use the web fonts (e.g. through YaleSites); others buy a license
+   from Frere-Jones Type. Once you have the files, put them in public/fonts/ and uncomment the rules below.
+   Until then the site falls back to Arial. */
+
+/*
+@font-face { font-family: "Mallory"; src: url("/fonts/Mallory-Book.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Mallory"; src: url("/fonts/Mallory-Medium.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Mallory"; src: url("/fonts/Mallory-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+*/
